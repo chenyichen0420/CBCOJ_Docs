@@ -27,6 +27,11 @@
             --line-numbers-color: #8c959f;
             
             
+            --toc-bg: #ffffff;
+            --toc-hover: #f6f8fa;
+            --toc-active: #0969da;
+            --toc-active-bg: #ddf4ff;
+            
         }
         @media (prefers-color-scheme: dark) {
             :root {
@@ -46,6 +51,11 @@
                 --line-numbers-color: #8b949e;
                 
                 
+                --toc-bg: #161b22;
+                --toc-hover: #21262d;
+                --toc-active: #2f81f7;
+                --toc-active-bg: #1f2d3a;
+                
             }
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -56,6 +66,111 @@
         }
         
         
+        /* 布局：主内容区 + 右侧目录 */
+        .page-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+        /* 目录侧边栏 */
+        .toc-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 2rem;
+            max-height: calc(100vh - 4rem);
+            overflow-y: auto;
+            background-color: var(--toc-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            padding: 1rem;
+            box-shadow: var(--shadow);
+        }
+        .toc-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-primary);
+        }
+        .toc-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .toc-list ul {
+            list-style: none;
+            margin: 0;
+            padding-left: 1rem;
+        }
+        .toc-item {
+            margin: 0.25rem 0;
+        }
+        .toc-link {
+            display: inline-block;
+            padding: 0.2rem 0.4rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.1s ease;
+        }
+        .toc-link:hover {
+            background-color: var(--toc-hover);
+            color: var(--text-primary);
+        }
+        .toc-link.active {
+            color: var(--toc-active);
+            background-color: var(--toc-active-bg);
+            font-weight: 500;
+        }
+        .toc-toggle {
+            cursor: pointer;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.8rem;
+            margin-right: 0.25rem;
+            color: var(--text-secondary);
+        }
+        .toc-toggle:hover {
+            color: var(--text-primary);
+        }
+        .toc-toggle-icon {
+            display: inline-block;
+            width: 1rem;
+            text-align: center;
+        }
+        .toc-children {
+            margin-left: 1rem;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+        }
+        .toc-children.collapsed {
+            display: none;
+        }
+        /* 响应式：小屏隐藏侧边栏 */
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .page-wrapper { flex-direction: column; }
+            .toc-sidebar {
+                position: static;
+                width: 100%;
+                max-height: 300px;
+                order: -1;
+                margin-bottom: 1rem;
+            }
+        }
+    
         .markdown-body {
             max-width: 1200px;
             margin: 0 auto;
@@ -155,31 +270,71 @@
     });"></script>
 </head>
 <body>
-<div class="">
+<div class="page-wrapper">
     <div class="main-content">
         
-        <div class="markdown-body"><h2 id="introduction">Introduction</h2>
-<p>Nyao! Nothing was written by cbc yet.</p>
-<h2 id="getting-started">Getting Started</h2>
-<p>Nyao! Nothing was written by cbc yet.</p>
-<h2 id="account-and-profile">Account and Profile</h2>
-<p>Nyao! Nothing was written by cbc yet.</p>
-<h2 id="problems">Problems</h2>
-<p>Nyao! Nothing was written by cbc yet.</p>
-<h2 id="submissions">Submissions</h2>
-<p>Nyao! Nothing was written by cbc yet.</p>
-<h2 id="verdicts-and-status-codes">Verdicts and Status Codes</h2>
-<p>Nyao! Nothing was written by cbc yet.</p>
-<h2 id="contests">Contests</h2>
-<p>Nyao! Nothing was written by cbc yet.</p>
-<h2 id="discussions">Discussions</h2>
-<p>Nyao! Nothing was written by cbc yet.</p>
+        <div class="markdown-body"><h1 id="cbcoj-用户帮助中心">CBCOJ 用户帮助中心</h1>
+<blockquote>
+<p>**文档声明：**由于作者精力不足，目前文档由 AI 根据源代码生成，内容可能存在遗漏或与实际站点有所出入；请以你正在使用的站点为准。</p>
+</blockquote>
+<p>欢迎使用 CBCOJ。本站用于浏览编程题目、提交解答、查看结果和阅读题解文章。本帮助中心介绍普通用户如何使用这些功能。</p>
+<h2 id="按目的阅读">按目的阅读</h2>
+<table>
+<thead>
+<tr>
+<th>你想做什么</th>
+<th>阅读</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>注册或登录，并完成第一次提交</td>
+<td><a href="./quick-start.html">快速上手</a></td>
+</tr>
+<tr>
+<td>阅读题目、提交解答和查看结果</td>
+<td><a href="./problems-and-submissions.html">题目与提交</a></td>
+</tr>
+<tr>
+<td>管理账户资料并了解隐私设置</td>
+<td><a href="./account-and-privacy.html">账户与隐私</a></td>
+</tr>
+<tr>
+<td>阅读或撰写题解、文章</td>
+<td><a href="./articles-and-community.html">文章与社区功能</a></td>
+</tr>
+<tr>
+<td>解决常见使用问题</td>
+<td><a href="./faq.html">常见问题</a></td>
+</tr>
+</tbody></table>
+<h2 id="cbcoj-可以做什么">CBCOJ 可以做什么</h2>
+<ul>
+<li>浏览题目并查看题目要求、样例和限制。</li>
+<li>按题目页面提供的选项提交代码，并查看评测结果。</li>
+<li>查看自己的提交记录，以及有权限查看的公开记录。</li>
+<li>阅读与题目相关的题解和其他文章。</li>
+<li>根据账户权限使用题目或文章管理功能。</li>
+</ul>
+<p>题目、提交、文章等功能是否开放，以站点当前显示为准。讨论、私信、比赛和个人主页等部分入口在某些部署中可能暂不可用；如果页面没有对应内容，请联系站点管理员。</p>
+<h2 id="使用建议">使用建议</h2>
+<ol>
+<li>从管理员提供的站点地址进入 CBCOJ。</li>
+<li>提交前认真阅读题目要求，并确认选择了正确的题目和语言。</li>
+<li>不要在公开内容中发布密码、验证信息、个人隐私或不应公开的题目资料。</li>
+<li>反馈问题时，请说明页面、操作步骤、发生时间和提交编号；不要发送密码或账户验证信息。</li>
+<li>提交代码前查看账户的公开设置，并遵循站点公布的使用规则。</li>
+</ol>
+<h2 id="其他帮助">其他帮助</h2>
+<p>遇到账号、题目或提交相关问题，可先查看<a href="./faq.html">常见问题</a>。需要联系管理员时，请提供清楚的操作过程和页面提示，便于定位问题。</p>
 </div>
         <div class="footer">
-            <p>© 2026 · 本文采用 <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank">CC BY-ND 4.0</a> 许可协议</p>
+            <p>© 2026 · 本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议</p>
         </div>
     </div>
-    
+    <div class="toc-sidebar" id="toc-sidebar">
+        <div class="toc-title">目录</div>
+        <div id="toc-container"></div>
+    </div>
 </div>
 <script>
 (function() {
@@ -196,6 +351,134 @@
             }
         });
     });
+    
+    // 构建目录树
+    function buildTOC() {
+        const headings = document.querySelectorAll('.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4, .markdown-body h5, .markdown-body h6');
+        if (headings.length === 0) return;
+        const root = { children: [] };
+        const stack = [{ level: 0, node: root }];
+        headings.forEach(heading => {
+            const level = parseInt(heading.tagName[1]);
+            const id = heading.id;
+            const text = heading.textContent;
+            if (!id) return;
+            const item = { level: level, id: id, text: text, children: [] };
+            while (stack.length > 0 && stack[stack.length-1].level >= level) stack.pop();
+            const parent = stack[stack.length-1].node;
+            parent.children.push(item);
+            stack.push({ level: level, node: item });
+        });
+        return root.children;
+    }
+
+    function escapeHtmlForTOC(str) {
+        return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[m]);
+    }
+
+    function renderTOC(items) {
+        if (!items || items.length === 0) return '';
+        let html = '<ul class="toc-list">';
+        for (const item of items) {
+            const hasChildren = item.children && item.children.length > 0;
+            const toggleIcon = hasChildren ? '<span class="toc-toggle-icon">▼</span>' : '<span class="toc-toggle-icon" style="opacity:0;">•</span>';
+            html += '<li class="toc-item" data-level="' + item.level + '">';
+            html += '<div class="toc-line">';
+            if (hasChildren) {
+                html += '<span class="toc-toggle" data-id="' + item.id + '">' + toggleIcon + '</span>';
+            } else {
+                html += '<span class="toc-toggle" style="visibility:hidden;">' + toggleIcon + '</span>';
+            }
+            html += '<a class="toc-link" data-id="' + item.id + '">' + escapeHtmlForTOC(item.text) + '</a>';
+            html += '</div>';
+            if (hasChildren) {
+                html += '<div class="toc-children" id="toc-children-' + item.id + '">' + renderTOC(item.children) + '</div>';
+            }
+            html += '</li>';
+        }
+        html += '</ul>';
+        return html;
+    }
+
+    function initSidebar() {
+        const tocContainer = document.getElementById('toc-container');
+        if (!tocContainer) return;
+        const tocItems = buildTOC();
+        if (!tocItems || tocItems.length === 0) {
+            tocContainer.innerHTML = '<p style="color: var(--text-secondary); font-size:0.85rem;">无标题</p>';
+            return;
+        }
+        tocContainer.innerHTML = renderTOC(tocItems);
+
+        // 折叠/展开
+        document.querySelectorAll('.toc-toggle').forEach(toggle => {
+            const targetId = toggle.getAttribute('data-id');
+            if (!targetId) return;
+            const childrenDiv = document.getElementById('toc-children-' + targetId);
+            if (childrenDiv) {
+                childrenDiv.classList.add('collapsed');
+                const icon = toggle.querySelector('.toc-toggle-icon');
+                if (icon) icon.textContent = '▶';
+                toggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isCollapsed = childrenDiv.classList.contains('collapsed');
+                    if (isCollapsed) {
+                        childrenDiv.classList.remove('collapsed');
+                        if (icon) icon.textContent = '▼';
+                    } else {
+                        childrenDiv.classList.add('collapsed');
+                        if (icon) icon.textContent = '▶';
+                    }
+                });
+            }
+        });
+
+        // 点击跳转
+        document.querySelectorAll('.toc-link').forEach(link => {
+            const targetId = link.getAttribute('data-id');
+            if (!targetId) return;
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.querySelectorAll('.toc-link').forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 滚动高亮
+        function updateActiveOnScroll() {
+            const headings = document.querySelectorAll('.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4, .markdown-body h5, .markdown-body h6');
+            let activeId = null;
+            let minDist = Infinity;
+            const viewportTop = window.scrollY;
+            for (const heading of headings) {
+                const rect = heading.getBoundingClientRect();
+                const offset = rect.top + window.scrollY;
+                const dist = Math.abs(offset - viewportTop - 100);
+                if (dist < minDist) {
+                    minDist = dist;
+                    activeId = heading.id;
+                }
+            }
+            if (activeId) {
+                document.querySelectorAll('.toc-link').forEach(link => {
+                    if (link.getAttribute('data-id') === activeId) link.classList.add('active');
+                    else link.classList.remove('active');
+                });
+            }
+        }
+        window.addEventListener('scroll', updateActiveOnScroll);
+        updateActiveOnScroll();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSidebar);
+    } else {
+        initSidebar();
+    }
     
     
 })();

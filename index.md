@@ -1,31 +1,37 @@
-## Introduction
+# CBCOJ 用户帮助中心
 
-Nyao! Nothing was written by cbc yet.
+> **文档声明：**由于作者精力不足，目前文档由 AI 根据源代码生成，内容可能存在遗漏或与实际站点有所出入；请以你正在使用的站点为准。
 
-## Getting Started
+欢迎使用 CBCOJ。本站用于浏览编程题目、提交解答、查看结果和阅读题解文章。本帮助中心介绍普通用户如何使用这些功能。
 
-Nyao! Nothing was written by cbc yet.
+## 按目的阅读
 
-## Account and Profile
+| 你想做什么 | 阅读 |
+|---|---|
+| 注册或登录，并完成第一次提交 | [快速上手](./quick-start.html) |
+| 阅读题目、提交解答和查看结果 | [题目与提交](./problems-and-submissions.html) |
+| 管理账户资料并了解隐私设置 | [账户与隐私](./account-and-privacy.html) |
+| 阅读或撰写题解、文章 | [文章与社区功能](./articles-and-community.html) |
+| 解决常见使用问题 | [常见问题](./faq.html) |
 
-Nyao! Nothing was written by cbc yet.
+## CBCOJ 可以做什么
 
-## Problems
+- 浏览题目并查看题目要求、样例和限制。
+- 按题目页面提供的选项提交代码，并查看评测结果。
+- 查看自己的提交记录，以及有权限查看的公开记录。
+- 阅读与题目相关的题解和其他文章。
+- 根据账户权限使用题目或文章管理功能。
 
-Nyao! Nothing was written by cbc yet.
+题目、提交、文章等功能是否开放，以站点当前显示为准。讨论、私信、比赛和个人主页等部分入口在某些部署中可能暂不可用；如果页面没有对应内容，请联系站点管理员。
 
-## Submissions
+## 使用建议
 
-Nyao! Nothing was written by cbc yet.
+1. 从管理员提供的站点地址进入 CBCOJ。
+2. 提交前认真阅读题目要求，并确认选择了正确的题目和语言。
+3. 不要在公开内容中发布密码、验证信息、个人隐私或不应公开的题目资料。
+4. 反馈问题时，请说明页面、操作步骤、发生时间和提交编号；不要发送密码或账户验证信息。
+5. 提交代码前查看账户的公开设置，并遵循站点公布的使用规则。
 
-## Verdicts and Status Codes
+## 其他帮助
 
-Nyao! Nothing was written by cbc yet.
-
-## Contests
-
-Nyao! Nothing was written by cbc yet.
-
-## Discussions
-
-Nyao! Nothing was written by cbc yet.
+遇到账号、题目或提交相关问题，可先查看[常见问题](./faq.html)。需要联系管理员时，请提供清楚的操作过程和页面提示，便于定位问题。
